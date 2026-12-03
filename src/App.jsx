@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import * as XLSX from 'xlsx';
+import SezioneStatistiche from './statistiche';
 
 const MESI_NOMI = ['GENNAIO','FEBBRAIO','MARZO','APRILE','MAGGIO','GIUGNO','LUGLIO','AGOSTO','SETTEMBRE','OTTOBRE','NOVEMBRE','DICEMBRE'];
 const MESI_BREVI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
@@ -190,7 +191,7 @@ function ImportModal({ onImportJSON, onImportFoglio, onClose }) {
             <div style={{ fontSize:'0.62rem', color:S.text2, marginTop:6, lineHeight:1.5 }}>xlsx · xls · csv · ods<br/>Google Sheets export</div>
           </button>
         </div>
-        <button onClick={onClose} style={{ width:'100%', padding:'13px 0', background:'transparent', border:`1px solid rgba(255,255,255,0.1)`, borderRadius:12, color:S.text2, fontSize:'0.85rem', cursor={ pointer: 'pointer' } }}>Annulla</button>
+        <button onClick={onClose} style={{ width:'100%', padding:'13px 0', background:'transparent', border:`1px solid rgba(255,255,255,0.1)`, borderRadius:12, color:S.text2, fontSize:'0.85rem', cursor:'pointer' }}>Annulla</button>
       </div>
     </div>
   );
@@ -716,6 +717,7 @@ export default function App() {
             </div>
           </Card>
         )}
+        {view === 'settings' && <div style={{ marginTop: 12 }}><SezioneStatistiche progetto="mgs5" theme={S} /></div>}
       </div>
 
       {/* BARRA DI NAVIGAZIONE IN BASSO */}
